@@ -8,6 +8,7 @@ Een kerstkaart met sneeuw en een satirische wijnkoperij. Alles in de map `public
 - De foto bestaat uit twee lagen in `public/img/`: `wijngaard.webp` (alles behalve de lucht) en `patron.webp` (El Patron los). Daardoor valt de sneeuw ook tussen de wijnrank en El Patron door.
 - `public/og.jpg` is het plaatje dat verschijnt als je de link deelt.
 - De zingende heek (`public/zingvis.js`) bedient de SoundCloud-speler eronder. De speler staat direct op de pagina. `_headers` staat alleen w.soundcloud.com toe als bron van buiten.
+- De duivenjacht (`public/duivenjacht.js`) schiet kurken. De duif ontwijkt ze altijd en wordt nooit geraakt.
 - De site heeft geen build-stap. `wrangler.jsonc` vertelt Cloudflare dat de map `public` de site is. De naam daarin moet gelijk zijn aan de naam van de Worker.
 
 ## Domein en e-mail
