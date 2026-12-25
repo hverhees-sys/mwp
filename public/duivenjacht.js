@@ -11,6 +11,49 @@
   const duif = { x: 420, y: 170, kijk: 1, t: 0, ontwijk: null };
   let hoek = 0, over = TOTAAL, beurt = 0, schot = null, praatTot = 0, klaar = false, zichtbaar = false, vorig = 0;
 
+  /* Geluid in 8-bits stijl, ter plekke berekend: ruis met een zakkende klok en vijftien volumestappen. */
+  const geluid = (() => {
+    let ctx, aan = true; const klaarliggend = {};
+    const stil = (x) => Math.round(15 * x) / 15;
+    const recept = {
+      knal: [.42, (d, sr) => {
+        let l = 1, fase = 0, toon = 0;
+        for (let i = 0; i < d.length; i++) {
+          const t = i / sr;
+          fase += (700 + 10500 * Math.exp(-t * 9)) / sr;
+          while (fase >= 1) { fase -= 1; l = (l >> 1) | (((l ^ (l >> 1)) & 1) << 14); }
+          toon += (70 + 760 * Math.exp(-t * 34)) / sr;
+          d[i] = ((l & 1 ? .62 : -.62) + (toon % 1 < .5 ? .38 : -.38) * Math.exp(-t * 18)) * stil(Math.exp(-t * 9.5));
+        }
+      }],
+      sof: [1.02, (d, sr) => {                        // kurken op
+        let i = 0, fase = 0;
+        for (const [hz, duur] of [[659, .11], [587, .11], [494, .11], [0, .06], [392, .16], [330, .42]]) {
+          const n = Math.round(duur * sr);
+          for (let k = 0; k < n && i < d.length; k++, i++) {
+            const t = k / sr; fase += hz * (duur > .4 ? 1 + .012 * Math.sin(t * 40) : 1) / sr;
+            d[i] = hz ? (fase % 1 < .25 ? .6 : -.2) * stil(Math.exp(-t * (duur > .4 ? 5 : 9))) : 0;
+          }
+        }
+      }],
+    };
+    return {
+      speel(naam, sterkte) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!aan || !AC) return;
+        ctx = ctx || new AC(); if (ctx.state === 'suspended') ctx.resume();
+        if (!klaarliggend[naam]) {
+          const [duur, vul] = recept[naam], b = ctx.createBuffer(1, Math.round(duur * ctx.sampleRate), ctx.sampleRate);
+          vul(b.getChannelData(0), ctx.sampleRate); klaarliggend[naam] = b;
+        }
+        const bron = ctx.createBufferSource(), volume = ctx.createGain();
+        bron.buffer = klaarliggend[naam]; volume.gain.value = sterkte;
+        bron.connect(volume).connect(ctx.destination); bron.start();
+      },
+      wissel() { aan = !aan; return aan; },
+    };
+  })();
+
   const rand = () => { const r = veld.getBoundingClientRect(); return Math.min(1000, 560 * r.width / Math.max(1, r.height)) / 2; };
   const punt = (e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(veld.getScreenCTM().inverse());
   const mik = (x, y) => { hoek = Math.max(-72, Math.min(72, Math.atan2(x - 500, 590 - y) * 180 / Math.PI)); };
@@ -48,6 +91,7 @@
     const raakt = Math.hypot(x - duif.x, y - duif.y) < 130;
     schot = { x0: m.x, y0: m.y, x1: x, y1: y, t: 0, raakt };
     over--; beurt++;
+    geluid.speel('knal', .3);
     $('stand').textContent = `Duif ${beurt}, jij 0`;
     $('lading').setAttribute('opacity', 0);
     if (!rustig.matches) {
@@ -60,9 +104,10 @@
 
   const einde = () => {
     klaar = true; hoek = 0;
+    geluid.speel('sof', .22);
     zegt('Kurken op? Typisch.', 1e9);
     meld('De kurken zijn out of stock. De duif is er nog.');
-    knop.textContent = 'Nieuwe kurken';
+    knop.textContent = 'Herladen';
   };
   const opnieuw = () => {
     klaar = false; over = TOTAAL; beurt = 0; praatTot = 0;
@@ -125,5 +170,9 @@
 
   veld.addEventListener('pointermove', (e) => { if (!klaar && !schot) { const p = punt(e); mik(p.x, p.y); } });
   veld.addEventListener('click', (e) => { const p = punt(e); schiet(p.x, p.y); });
+  $('jachtgeluid').addEventListener('click', (e) => {
+    const aan = geluid.wissel();
+    e.currentTarget.setAttribute('aria-pressed', aan);
+  });
   knop.addEventListener('click', () => { if (klaar) opnieuw(); else schiet(duif.x, duif.y); });
 })();
