@@ -59,34 +59,50 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--druif);outline-offs
 .spijs p{text-wrap:balance}
 .gerechten p{margin-top:16px;max-width:17em;font-size:23px;line-height:1.35}
 
-/* De jukebox */
-.jukebox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:40px 72px;align-items:center;padding:56px 0}
-.jukebox h2{font-size:clamp(40px,5.2vw,68px)}
-.jukebox .uitleg p{margin-top:20px;max-width:27em}
-.jukebox .uitleg p.klein{font-size:18px;color:#4d5d78}
-.knop{margin-top:28px;min-height:56px;padding:12px 26px;border:0;border-radius:10px;background:var(--druif);color:#fff;font:600 21px/1.2 "Grenze",serif;cursor:pointer}
-.knop:hover{background:#5f1630}
-.kast{position:relative;filter:drop-shadow(0 16px 20px rgba(31,47,74,.32))}
-.kast svg{display:block;width:100%}
-.kast text{font-family:"Grenze",serif;font-weight:600;fill:#2a1420}
-.kast .nr{font-size:12px;fill:#fff;text-anchor:middle}
-.kast .tl{font-size:11.5px}
-.kast .ar{font-size:9.5px}
-.kast .label{font:700 13px "Grenze Gotisch",serif;fill:#fff;text-anchor:middle}
-.kast .gl{font:700 27px "Grenze Gotisch",serif;fill:#f4dfa8;text-anchor:middle}
-.speler{position:absolute;left:9.5%;top:59.9%;width:81%;height:25.7%;border-radius:5px;overflow:hidden}
-.speler:empty{display:none}
-.speler iframe{display:block;width:100%;height:100%;border:0}
-.buis{opacity:.55}
-.plaat{animation:draai 1.8s linear infinite paused}
-.bel{animation:bubbel 1.1s linear infinite paused}
-.speelt .plaat,.speelt .bel{animation-play-state:running}
-.speelt .buis{animation:gloei 1s ease-in-out infinite alternate}
-.speelt .buis:nth-of-type(4n+3){animation-delay:-.5s}
-@keyframes draai{to{transform:rotate(360deg)}}
-@keyframes bubbel{to{stroke-dashoffset:-26}}
-@keyframes gloei{from{opacity:.6}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.plaat,.bel,.speelt .buis{animation:none}.speelt .buis{opacity:1}}
+/* De zingende heek */
+.zingvis{padding:56px 0}
+.zingvis h2{font-size:clamp(40px,5.2vw,68px)}
+.zingvis>p{margin-top:18px}
+.plank{position:relative;max-width:940px;margin:22px auto 0;filter:drop-shadow(0 14px 16px rgba(31,47,74,.3))}
+.plank svg{display:block;width:100%;overflow:visible}
+.plank text{font:700 27px "Grenze Gotisch","Grenze",serif;fill:#22313f}
+.plank .plaatje{fill:#3f2a05}
+#visknop{position:absolute;left:87.2%;top:66.7%;width:max(8%,50px);aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:5px solid #3a2110;border-radius:50%;cursor:pointer;
+  background:radial-gradient(circle at 36% 30%,#ff8d84,#e3231b 45%,#9c0f0f);box-shadow:0 6px 0 #6e0b0b,0 9px 10px rgba(0,0,0,.4);animation:lonk 1.5s ease-in-out infinite}
+#visknop:active,.zingt #visknop{box-shadow:0 2px 0 #6e0b0b;transform:translate(-50%,-44%);animation:none}
+@keyframes lonk{50%{box-shadow:0 6px 0 #6e0b0b,0 9px 10px rgba(0,0,0,.4),0 0 0 12px rgba(255,70,60,.35)}}
+.ballon,.noot{opacity:0}
+.ballon{transition:opacity .3s}
+.zingt .ballon{opacity:1}
+.zingt .b1{transition-delay:.7s}
+.zingt .b2{transition-delay:1.6s}
+.zingt .kaak{animation:kaak .92s linear infinite}
+.zingt .kop{animation:kop 1.84s ease-in-out infinite}
+.zingt .staart{animation:staart .46s ease-in-out infinite alternate}
+.zingt .vin{animation:staart .3s ease-in-out infinite alternate}
+.zingt .noot{animation:noot 2.4s ease-out infinite}
+.zingt .n1{animation-delay:.8s}
+.zingt .n2{animation-delay:1.6s}
+.zingt .duifkop{animation:nee 1.3s ease-in-out infinite}
+.oor{transition:transform .5s}
+.zingt .oor.l{transform:rotate(-62deg)}
+.zingt .oor.r{transform:rotate(62deg)}
+@keyframes kaak{0%,100%{transform:rotate(0)}14%{transform:rotate(-40deg)}30%{transform:rotate(-10deg)}46%{transform:rotate(-46deg)}62%{transform:rotate(-6deg)}80%{transform:rotate(-32deg)}}
+@keyframes kop{0%,100%{transform:rotate(0)}30%{transform:rotate(9deg)}65%{transform:rotate(3deg)}}
+@keyframes staart{from{transform:rotate(-9deg)}to{transform:rotate(11deg)}}
+@keyframes noot{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translate(-46px,-190px) rotate(-18deg) scale(1.15)}}
+@keyframes nee{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.speler{max-width:940px;margin:20px auto 0;border-radius:10px;overflow:hidden;background:var(--druif)}
+.stand{display:flex;align-items:center;gap:14px;padding:12px 20px;color:#fff;font-size:21px;line-height:1.25}
+.speler iframe{display:block;width:100%;height:166px;border:0;background:#f4f4f4}
+.balkjes{display:flex;align-items:flex-end;gap:3px;height:22px;flex:none}
+.balkjes i{width:5px;height:100%;background:var(--goud);transform:scaleY(.2);transform-origin:50% 100%}
+.zingt .balkjes i{animation:balk .5s ease-in-out infinite alternate}
+.balkjes i:nth-child(2){animation-delay:-.35s!important}
+.balkjes i:nth-child(3){animation-delay:-.15s!important}
+.balkjes i:nth-child(4){animation-delay:-.45s!important}
+@keyframes balk{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.zingvis *{animation:none!important}.zingt .kaak{transform:rotate(-34deg)}.zingt .balkjes i{transform:scaleY(.8)}}
 
 /* De winkel */
 main{padding:0 max(5vw,20px)}
@@ -145,7 +161,9 @@ footer p{margin-top:30px;font-size:19px}
   .hart{width:88%;margin:0 auto}
   .wand h2{font-size:min(10.5vw,60px)}
   .wand{padding-bottom:26px}
-  .jukebox{grid-template-columns:minmax(0,1fr);padding:40px 0}
+  .zingvis{padding:40px 0}
+  .plank{margin:14px -14px 0}
+  .plank text{font-size:32px}
   .gerechten{grid-template-columns:minmax(0,1fr);gap:34px}
   .gerechten p{margin-top:8px}
   body{font-size:20px}
