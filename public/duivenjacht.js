@@ -37,20 +37,37 @@
         }
       }],
     };
+    // Als gewone audio afgespeeld (een wav in het geheugen), want een iPhone op stil dempt Web Audio wel en gewone audio niet.
+    const SR = 32000;
+    const wav = (naam) => {
+      if (klaarliggend[naam]) return klaarliggend[naam];
+      const [duur, vul] = recept[naam], d = new Float32Array(Math.round(duur * SR)); vul(d, SR);
+      const b = new Uint8Array(44 + d.length * 2), v = new DataView(b.buffer);
+      const zet = (plek, s) => { for (let k = 0; k < s.length; k++) b[plek + k] = s.charCodeAt(k); };
+      zet(0, 'RIFF'); v.setUint32(4, 36 + d.length * 2, true); zet(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); zet(36, 'data'); v.setUint32(40, d.length * 2, true);
+      for (let k = 0; k < d.length; k++) v.setInt16(44 + k * 2, Math.max(-1, Math.min(1, d[k] * .92)) * 32767, true);
+      let s = ''; for (let k = 0; k < b.length; k += 8192) s += String.fromCharCode(...b.subarray(k, k + 8192));
+      return (klaarliggend[naam] = 'data:audio/wav;base64,' + btoa(s));
+    };
+    const viaWebAudio = (naam) => {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      ctx = ctx || new AC(); if (ctx.state !== 'running') ctx.resume();
+      const [duur, vul] = recept[naam], b = ctx.createBuffer(1, Math.round(duur * ctx.sampleRate), ctx.sampleRate), bron = ctx.createBufferSource();
+      vul(b.getChannelData(0), ctx.sampleRate); bron.buffer = b; bron.connect(ctx.destination); bron.start();
+    };
+    const el = new Audio(); el.preload = 'auto'; let geladen = '';
+    const laad = (naam) => { if (geladen !== naam) { el.src = wav(naam); geladen = naam; } };
     return {
-      speel(naam, sterkte) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!aan || !AC) return;
-        ctx = ctx || new AC(); if (ctx.state === 'suspended') ctx.resume();
-        if (!klaarliggend[naam]) {
-          const [duur, vul] = recept[naam], b = ctx.createBuffer(1, Math.round(duur * ctx.sampleRate), ctx.sampleRate);
-          vul(b.getChannelData(0), ctx.sampleRate); klaarliggend[naam] = b;
-        }
-        const bron = ctx.createBufferSource(), volume = ctx.createGain();
-        bron.buffer = klaarliggend[naam]; volume.gain.value = sterkte;
-        bron.connect(volume).connect(ctx.destination); bron.start();
+      klaarzetten() { laad('knal'); },
+      speel(naam) {
+        if (!aan) return;
+        laad(naam);                                    // steeds hetzelfde element: na de eerste klik mag dat ook zonder klik spelen
+        try { el.currentTime = 0; } catch { /* nog niet geladen */ }
+        el.volume = .8;
+        const p = el.play(); if (p) p.catch((f) => { if (f.name !== 'AbortError') viaWebAudio(naam); });
       },
-      wissel() { aan = !aan; return aan; },
+      wissel() { aan = !aan; if (!aan) el.pause(); return aan; },
     };
   })();
 
@@ -91,7 +108,7 @@
     const raakt = Math.hypot(x - duif.x, y - duif.y) < 130;
     schot = { x0: m.x, y0: m.y, x1: x, y1: y, t: 0, raakt };
     over--; beurt++;
-    geluid.speel('knal', .3);
+    geluid.speel('knal');
     $('stand').textContent = `Duif ${beurt}, jij 0`;
     $('lading').setAttribute('opacity', 0);
     if (!rustig.matches) {
@@ -104,7 +121,7 @@
 
   const einde = () => {
     klaar = true; hoek = 0;
-    geluid.speel('sof', .22);
+    geluid.speel('sof');
     zegt('Kurken op? Typisch.', 1e9);
     meld('De kurken zijn out of stock. De duif is er nog.');
     knop.textContent = 'Herladen';
@@ -112,7 +129,7 @@
   const opnieuw = () => {
     klaar = false; over = TOTAAL; beurt = 0; praatTot = 0;
     $('stand').textContent = 'Duif 0, jij 0'; meld('Nog XIV kurken.'); knop.textContent = 'Schiet';
-    $('lading').setAttribute('opacity', 1);
+    $('lading').setAttribute('opacity', 1); geluid.klaarzetten();
   };
 
   const stap = (dt) => {
@@ -166,7 +183,7 @@
     if (vorig) stap(Math.min(.05, (ms - vorig) / 1000));
     vorig = ms; requestAnimationFrame(lus);
   };
-  new IntersectionObserver(([e]) => { const was = zichtbaar; zichtbaar = e.isIntersecting; if (zichtbaar && !was) requestAnimationFrame(lus); }).observe(veld);
+  new IntersectionObserver(([e]) => { const was = zichtbaar; zichtbaar = e.isIntersecting; if (zichtbaar && !was) geluid.klaarzetten(); if (zichtbaar && !was) requestAnimationFrame(lus); }).observe(veld);
 
   veld.addEventListener('pointermove', (e) => { if (!klaar && !schot) { const p = punt(e); mik(p.x, p.y); } });
   veld.addEventListener('click', (e) => { const p = punt(e); schiet(p.x, p.y); });

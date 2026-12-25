@@ -128,6 +128,42 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--druif);outline-offs
 #jachtgeluid[aria-pressed=true] .kruis,#jachtgeluid[aria-pressed=false] .golf{display:none}
 @media (prefers-reduced-motion:reduce){.vleugel{animation:none}}
 
+/* De lamtest */
+.lamtest{padding:56px 0}
+.lamtest h2{font-size:clamp(40px,5.2vw,68px)}
+.lamtest>p{margin-top:18px}
+.spreekuur{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px 40px;align-items:center;margin-top:18px}
+.lamplaat{display:block;width:100%;overflow:visible}
+.lamplaat text{font:700 27px "Grenze Gotisch","Grenze",serif;fill:#22313f}
+.lamval{transition:transform .7s cubic-bezier(.34,1.7,.5,1)}
+.stand1 .lamval{transform:rotate(6deg)}
+.stand2 .lamval{transform:rotate(14deg)}
+.lamschaduw{transition:transform .7s}
+.stand3 .lamschaduw{transform:translateX(196px)}
+.stand3 .lamval{transform:translateY(-36px) rotate(88deg);transition:transform .8s cubic-bezier(.6,0,.8,1.15)}
+.stand3 .boink{opacity:1;transition:opacity .1s .75s}
+.dubbel{opacity:0;transition:opacity .4s}
+.stand0 .dubbel{opacity:.32;animation:waas 3.2s ease-in-out infinite alternate}
+@keyframes waas{from{transform:translate(10px,-4px)}to{transform:translate(64px,4px)}}
+.vel{position:relative;background:#fff;border:3px solid var(--inkt);border-radius:6px;padding:28px clamp(20px,3vw,36px) 32px;min-height:430px;display:flex;flex-direction:column;align-items:flex-start}
+.teller{color:#4d5d78}
+.vel h3{font-size:clamp(31px,3.3vw,42px);line-height:1.06;margin-top:8px}
+.antwoorden{display:grid;gap:12px;width:100%;margin-top:22px}
+.antwoorden button{min-height:54px;padding:10px 18px;border:2px solid var(--inkt);border-radius:10px;background:none;color:var(--inkt);font:600 21px/1.25 "Grenze",serif;text-align:left;cursor:pointer}
+.antwoorden button:hover{background:var(--sneeuw)}
+.antwoorden button[aria-pressed=true]{background:var(--inkt);color:#fff}
+.antwoorden button:disabled{cursor:default}
+.antwoorden button:disabled:not([aria-pressed=true]){border-color:#c3cede;color:#5d6b82}
+.reactie{margin-top:18px;font-size:23px;line-height:1.3;color:var(--druif)}
+.reactie:empty{display:none}
+.verder{margin-top:20px;min-height:54px;padding:10px 24px;border:0;border-radius:10px;background:var(--druif);color:#fff;font:600 21px/1.2 "Grenze",serif;cursor:pointer}
+.verder:hover{background:#5f1630}
+.stand3 .vel h3{font-size:clamp(52px,6.4vw,84px);line-height:.95;color:var(--druif)}
+.stand3 .reactie{color:var(--inkt)}
+.stempel{position:absolute;right:20px;top:16px;padding:6px 18px 10px;border:5px solid #c8102e;border-radius:10px;color:#c8102e;font:700 40px/1 "Grenze Gotisch",serif;transform:rotate(9deg);animation:stempel .35s cubic-bezier(.3,1.6,.6,1)}
+@keyframes stempel{from{transform:rotate(24deg) scale(2.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.lamval,.stand3 .lamval{transition:none}.stand0 .dubbel,.stempel{animation:none}.stand0 .dubbel{transform:translate(40px,0)}}
+
 /* De winkel */
 main{padding:0 max(5vw,20px)}
 section{max-width:1120px;margin:0 auto}
@@ -185,7 +221,10 @@ footer p{margin-top:30px;font-size:19px}
   .hart{width:88%;margin:0 auto}
   .wand h2{font-size:min(10.5vw,60px)}
   .wand{padding-bottom:26px}
-  .zingvis,.jacht{padding:40px 0}
+  .zingvis,.jacht,.lamtest{padding:40px 0}
+  .spreekuur{grid-template-columns:minmax(0,1fr)}
+  .lamplaat{max-width:400px;margin:0 auto}
+  .vel{min-height:400px}
   .veld{margin:20px -10px 0;aspect-ratio:1/1.05}
   .score{margin:0 -10px;padding:14px 16px;gap:10px}
   .score button{padding:10px 18px}
