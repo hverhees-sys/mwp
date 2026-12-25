@@ -42,7 +42,6 @@
     knik += (doel - knik) * .09;
     kaak.style.transform = `rotate(${(-48 * open).toFixed(1)}deg)`;
     kop.style.transform = `rotate(${(1 + 11 * knik).toFixed(1)}deg)`;
-    if (location.hash === '#meet') stand.textContent = `golf ${bek.length} lengte ${Math.round(lengte)} positie ${Math.round(ms)} bek ${open.toFixed(2)}`;
     requestAnimationFrame(beweeg);
   };
   const zingMee = () => { if (loopt || !bek || rustig.matches) return; loopt = true; doos.classList.add('meezingen'); requestAnimationFrame(beweeg); };
@@ -60,7 +59,6 @@
     if (m.method === 'ready') { klaar = true; luister(); if (wacht) { wacht = false; zeg('play'); } }
     if (m.method === 'getCurrentSound') haalGolf(m.value);
     if (['play', 'playProgress', 'seek'].includes(m.method) && m.value && typeof m.value.currentPosition === 'number') { positie = m.value.currentPosition; sinds = performance.now(); }
-    if (location.hash === '#meet' && !bek) knop.title = `${knop.title} ${m.method}:${JSON.stringify(m.value || '').slice(0, 160)}`;
     if (m.method === 'play') { zet(true, 'SoundCloud speelt nu: Koen Meloen met Heek Duif Lam'); if (bek) zingMee(); else zeg('getCurrentSound'); }
     if (m.method === 'pause') zet(false, 'SoundCloud staat op pauze. Duif en lam zijn je dankbaar.');
     if (m.method === 'finish') zet(false, 'Afgelopen. Nog een keer? Duif en lam zeggen van niet.');
