@@ -1,0 +1,90 @@
+@font-face{font-family:"Grenze Gotisch";src:url(/fonts/grenze-gotisch.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Grenze";src:url(/fonts/grenze-500.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{
+  --nacht:#24385a; --schemer:#5c7aa7; --sneeuw:#e9eff6; --inkt:#1f2f4a;
+  --druif:#7a1f3d; --goud:#f4dfa8; --hout:#4b2f28; --rand:#b7a388;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sneeuw);color:var(--inkt);font:500 21px/1.45 "Grenze",Georgia,serif;overflow-x:hidden}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{font-family:"Grenze Gotisch","Grenze",serif;font-weight:640;line-height:.98;text-wrap:balance}
+a:focus-visible,button:focus-visible{outline:3px solid var(--druif);outline-offset:4px}
+
+/* De kerstkaart */
+.kaart{--lucht:max(29svh,17vw);--fw:100vw;--fx:0vw;--fh:calc(var(--fw)*.5625);
+  position:relative;overflow:hidden;height:calc(var(--lucht) + var(--fh)*.965);
+  background:linear-gradient(180deg,#1d3050 0,#3d5883 calc(var(--lucht)*.75),#5c7aa7 var(--lucht),#a9b7d3 calc(var(--lucht) + var(--fh)*.42),#c0c8da calc(var(--lucht) + var(--fh)*.48))}
+.sneeuw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.voor{-webkit-mask:linear-gradient(#000 86%,transparent 97%);mask:linear-gradient(#000 86%,transparent 97%)}
+.foto{position:absolute;top:var(--lucht);left:var(--fx);width:var(--fw);height:var(--fh)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.foto img.patron{left:15%;top:17.7778%;width:48.75%;height:82.2222%}
+.duin{position:absolute;left:0;bottom:-1px;width:100%;height:calc(var(--fh)*.2);display:block}
+.wens{position:absolute;inset:0 0 auto;height:calc(var(--lucht)*1.02);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--goud)}
+.wens h1{font-size:min(12.6vw,20svh);font-weight:560;line-height:.86}
+.wens p{font:500 min(3.3vw,5svh)/1.1 "Grenze Gotisch",serif;margin-top:.35em;color:#fff}
+
+/* De winkel */
+main{padding:0 max(5vw,20px)}
+section{max-width:1120px;margin:0 auto}
+.intro{padding:56px 0 88px}
+.merk{font-size:clamp(58px,10vw,128px);color:var(--druif);font-weight:700}
+.groot{font-size:clamp(24px,2.7vw,34px);line-height:1.3;max-width:26em;margin-top:22px}
+.beloftes{display:grid;gap:60px}
+.beloftes article{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 56px;align-items:baseline}
+.beloftes h3{font-size:clamp(42px,5.2vw,68px)}
+.beloftes p{max-width:30em}
+.zwaaien h3{color:var(--druif)}
+.zwaai{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:12px}
+.zwaai button{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:10px 24px 10px 18px;border:0;border-radius:10px;background:var(--druif);color:#fff;font:600 21px/1.2 "Grenze",serif;cursor:pointer}
+.zwaai button:hover{background:#5f1630}
+.zwaai svg{transform-origin:55% 90%;flex:none}
+.zwaai p{min-height:3em;display:flex;align-items:center;flex:1 1 220px}
+
+.assortiment{padding:112px 0 0}
+.bord{position:relative;background:var(--hout);color:#f3e8d6;border:12px solid var(--rand);border-radius:26px;padding:clamp(34px,5vw,60px) clamp(18px,5vw,64px) 26px}
+.muts{position:absolute;left:-16px;right:-16px;top:-40px;width:calc(100% + 32px);height:54px}
+.bord h2{font-size:clamp(46px,6.5vw,84px);color:var(--goud);margin-bottom:18px}
+table{width:100%;border-collapse:collapse}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+tbody th,tbody td{text-align:left;vertical-align:baseline;padding:15px 0;border-top:1px solid #7d5f50;font-weight:500}
+tbody th{font-size:27px;line-height:1.2;padding-right:28px}
+tbody th span{display:block;font-size:20px;color:#d9c6ae;margin-top:3px}
+tbody td{font-size:23px;line-height:1.2;color:var(--goud);width:34%;text-align:right}
+.nummer{text-align:right;font-size:34px;line-height:1;margin-top:14px;color:#d9c6ae}
+.paal{width:54px;height:120px;margin:0 auto;background:linear-gradient(90deg,#6e4128,#a4643f 45%,#7b4a2e);-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+
+.vragen{padding:56px 0 0}
+.vragen h2,.contact h2{font-size:clamp(40px,5.2vw,68px);max-width:15em}
+dl{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
+dt{font-size:22px}
+dd{font:600 clamp(32px,3.3vw,42px)/1.08 "Grenze Gotisch",serif;color:var(--druif);margin-top:6px}
+
+.contact{padding:112px 0 96px}
+.contact a{display:inline-block;margin:26px 0 18px;color:var(--druif);font-size:clamp(25px,5vw,56px);line-height:1.1;text-decoration-thickness:2px;text-underline-offset:.16em}
+.contact a:hover{color:#4f1027}
+footer{background:var(--nacht);color:#dfe8f3;padding:34px max(5vw,20px)}
+footer p{max-width:1120px;margin:0 auto;font-size:19px}
+
+@media (max-aspect-ratio:1/1){
+  .kaart{--lucht:min(42svh,92vw);--fw:134vw;--fx:-20.5vw}
+  .wens h1{font-size:min(24.5vw,16svh);max-width:4.5em}
+  .wens p{font-size:min(7vw,4.2svh)}
+}
+@media (max-width:760px){
+  body{font-size:20px}
+  .intro{padding:34px 0 64px}
+  .merk{font-size:min(14vw,96px)}
+  .beloftes{gap:46px}
+  .beloftes article{grid-template-columns:minmax(0,1fr)}
+  .zwaai{grid-column:1}
+  .bord{border-width:9px;border-radius:20px}
+  tbody th{font-size:23px;padding-right:16px}
+  tbody th span{font-size:18px}
+  tbody td{font-size:20px}
+  dl{grid-template-columns:minmax(0,1fr);gap:30px}
+  .assortiment{padding-top:92px}
+  .contact{padding:84px 0 72px}
+}

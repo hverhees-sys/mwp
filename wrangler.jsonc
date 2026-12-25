@@ -1,0 +1,15 @@
+// Instellingen voor Cloudflare Workers.
+// De website staat in de map public; src/index.js regelt de doorverwijzing van www.
+// "name" moet gelijk zijn aan de naam van de Worker in Cloudflare, anders mislukt het publiceren.
+{
+  "name": "mienwienplien",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  }
+}
