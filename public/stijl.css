@@ -26,6 +26,38 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--druif);outline-offs
 .wens h1{font-size:min(12.6vw,20svh);font-weight:560;line-height:.86}
 .wens p{font:500 min(3.3vw,5svh)/1.1 "Grenze Gotisch",serif;margin-top:.35em;color:#fff}
 
+/* De foute Oostenrijkse banner */
+.weg{position:absolute}
+.feest{--rood:#c8102e;position:relative;margin-top:26px;padding:62px max(3vw,16px) 58px;
+  background:
+    linear-gradient(90deg,rgba(200,16,46,.62) 50%,transparent 50%) 0 0/56px 56px,
+    linear-gradient(rgba(200,16,46,.62) 50%,transparent 50%) 0 0/56px 56px,#fff}
+.feest::before,.feest::after{content:"";position:absolute;left:0;right:0;height:26px;
+  background:radial-gradient(circle at 50% 0,transparent 5px,#fff 5.5px 19px,transparent 19.5px) 50% 0/40px 26px repeat-x}
+.feest::before{top:0}
+.feest::after{bottom:0;transform:scaleY(-1)}
+.tafel{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.9fr) minmax(0,1fr);align-items:center;gap:clamp(8px,2vw,30px)}
+.hut{filter:drop-shadow(0 10px 14px rgba(70,20,10,.4))}
+.dak{display:block;width:112.5%;margin:0 -6.25% -1px}
+.wand{margin:0;padding:20px clamp(14px,3vw,40px) 30px;text-align:center;color:#fff;background:repeating-linear-gradient(#9a6233 0 44px,#6d4120 44px 47px)}
+.wand h2{font-size:clamp(38px,5.6vw,78px);font-weight:700;text-shadow:0 3px 0 #4d2c14}
+.wand h2 span{display:block;font-size:1.75em;line-height:.9;color:#ffd84a}
+.wand p{margin-top:16px;font:600 clamp(24px,2.7vw,38px)/1.12 "Grenze Gotisch",serif;text-wrap:balance;text-shadow:0 2px 0 #4d2c14}
+.balkon{display:block;width:106%;margin:-24px -3% 0;position:relative}
+.hart{width:100%;display:block;transform-origin:50% 0;filter:drop-shadow(0 8px 8px rgba(70,20,10,.4));animation:bungel 3.6s ease-in-out infinite alternate}
+.hart.rechts{animation-delay:-1.7s}
+.hart text{font:700 39px "Grenze Gotisch",serif;fill:#fff}
+.hart .klein{font-size:34px}
+@keyframes bungel{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.hart{animation:none}}
+
+/* Heek Duif Lam */
+.spijs{padding:56px 0 48px}
+.gerechten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 48px;margin-top:34px}
+.gerechten h2{font-size:clamp(76px,12vw,158px);font-weight:700;line-height:.9;color:var(--druif)}
+.spijs p{text-wrap:balance}
+.gerechten p{margin-top:16px;max-width:17em;font-size:23px;line-height:1.35}
+
 /* De winkel */
 main{padding:0 max(5vw,20px)}
 section{max-width:1120px;margin:0 auto}
@@ -77,6 +109,14 @@ footer p{margin-top:30px;font-size:19px}
   .wens p{font-size:min(7vw,4.2svh)}
 }
 @media (max-width:760px){
+  .feest{padding:52px 22px 48px}
+  .tafel{grid-template-columns:1fr 1fr;gap:18px 26px}
+  .hut{grid-column:1/-1;grid-row:1}
+  .hart{width:88%;margin:0 auto}
+  .wand h2{font-size:min(10.5vw,60px)}
+  .wand{padding-bottom:26px}
+  .gerechten{grid-template-columns:minmax(0,1fr);gap:34px}
+  .gerechten p{margin-top:8px}
   body{font-size:20px}
   .intro{padding:34px 0 64px}
   .merk{font-size:min(14vw,96px)}
