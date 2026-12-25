@@ -65,8 +65,11 @@ dd{font:600 clamp(32px,3.3vw,42px)/1.08 "Grenze Gotisch",serif;color:var(--druif
 .contact{padding:112px 0 96px}
 .contact a{display:inline-block;margin:26px 0 18px;color:var(--druif);font-size:clamp(25px,5vw,56px);line-height:1.1;text-decoration-thickness:2px;text-underline-offset:.16em}
 .contact a:hover{color:#4f1027}
-footer{background:var(--nacht);color:#dfe8f3;padding:34px max(5vw,20px)}
-footer p{max-width:1120px;margin:0 auto;font-size:19px}
+footer{background:var(--nacht);color:#dfe8f3;padding:48px max(5vw,20px) 40px}
+footer address,footer p{max-width:1120px;margin:0 auto}
+footer address{font-style:normal;font-size:24px;line-height:1.35}
+footer strong{display:block;margin-top:12px;font:600 clamp(32px,3.3vw,42px)/1.1 "Grenze Gotisch",serif;color:var(--goud)}
+footer p{margin-top:30px;font-size:19px}
 
 @media (max-aspect-ratio:1/1){
   .kaart{--lucht:min(42svh,92vw);--fw:134vw;--fx:-20.5vw}
