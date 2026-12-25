@@ -54,7 +54,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--druif);outline-offs
 /* Heek Duif Lam */
 .spijs{padding:56px 0 48px}
 .gerechten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 48px;margin-top:34px}
-.gerechten h2{font-size:clamp(76px,12vw,158px);font-weight:700;line-height:.9;color:var(--druif)}
+.spijs h2{font-size:clamp(40px,5.2vw,68px)}
+.gerechten h3{font-size:clamp(76px,12vw,158px);font-weight:700;line-height:.9;color:var(--druif)}
 .spijs p{text-wrap:balance}
 .gerechten p{margin-top:16px;max-width:17em;font-size:23px;line-height:1.35}
 
