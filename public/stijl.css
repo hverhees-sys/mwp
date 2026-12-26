@@ -51,6 +51,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--druif);outline-offs
 @keyframes bungel{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 @media (prefers-reduced-motion:reduce){.hart{animation:none}}
 
+/* De volle fles */
+.bewijs{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:40px 76px;align-items:center;padding:72px 0 48px}
+.afdruk{position:relative;margin:0;padding:14px 14px 18px;background:#fff;transform:rotate(-2.2deg);filter:drop-shadow(0 16px 18px rgba(31,47,74,.3))}
+.afdruk img{display:block;width:100%;height:auto}
+.afdruk .muts{left:-9px;right:-9px;top:-25px;width:calc(100% + 18px);height:38px}
+.op{position:absolute;right:-22px;bottom:-14px;padding:8px 20px 12px;border:5px solid #c8102e;border-radius:10px;background:rgba(255,255,255,.9);color:#c8102e;font:700 clamp(32px,3.4vw,42px)/1 "Grenze Gotisch",serif;transform:rotate(-9deg)}
+.bewijs h2{font-size:clamp(40px,5.2vw,68px)}
+.bewijs p{margin-top:20px;max-width:27em}
+.bewijs .kaartje{margin-top:28px;display:block;max-width:30em}
+.kaartje div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 18px;align-items:baseline;padding:12px 0;border-top:1px solid #b9c6d8}
+.kaartje dt{font-size:20px;color:#4d5d78}
+.kaartje dd{margin:0;font-size:26px;line-height:1.12}
+
 /* Heek Duif Lam */
 .spijs{padding:56px 0 48px}
 .gerechten{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 48px;margin-top:34px}
@@ -222,6 +235,11 @@ footer p{margin-top:30px;font-size:19px}
   .wand h2{font-size:min(10.5vw,60px)}
   .wand{padding-bottom:26px}
   .zingvis,.jacht,.lamtest{padding:40px 0}
+  .bewijs{grid-template-columns:minmax(0,1fr);gap:36px;padding:48px 0 40px}
+  .afdruk{width:min(88%,360px);margin:0 auto}
+  .op{right:-12px;bottom:-14px}
+  .kaartje div{grid-template-columns:7.6em minmax(0,1fr)}
+  .kaartje dd{font-size:24px}
   .spreekuur{grid-template-columns:minmax(0,1fr)}
   .lamplaat{max-width:400px;margin:0 auto}
   .vel{min-height:400px}
